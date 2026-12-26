@@ -1,7 +1,7 @@
 # Built by Infaris Cloud (Guard Hosting) on every push.
 # Two stages: the image that runs holds only the traced Next.js server (output: "standalone"), not the
 # full node_modules and build cache of the build stage.
-FROM node:22-alpine AS build
+FROM node:24-alpine AS build
 WORKDIR /app
 ENV NEXT_TELEMETRY_DISABLED=1
 COPY package.json package-lock.json ./
@@ -20,7 +20,7 @@ ENV NEXT_PUBLIC_SUPABASE_URL=$NEXT_PUBLIC_SUPABASE_URL
 ENV NEXT_PUBLIC_SUPABASE_ANON_KEY=$NEXT_PUBLIC_SUPABASE_ANON_KEY
 RUN npm run build
 
-FROM node:22-alpine
+FROM node:24-alpine
 # tini as PID 1: passes SIGTERM on to node and reaps child processes.
 RUN apk add --no-cache tini
 WORKDIR /app
