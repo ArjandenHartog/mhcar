@@ -1,7 +1,14 @@
+import type { Metadata } from 'next'
 import { Card, CardContent, CardDescription, CardHeader, CardTitle } from "@/components/ui/card"
 import { Users, Award, Clock, Heart } from "lucide-react"
 import { getAboutPage, getSiteSettings } from '@/lib/sanity'
 import { extractPlainText } from '@/lib/utils/text'
+
+export const metadata: Metadata = {
+  title: 'Over ons | MH Car Cleaning',
+  description: 'Lees wie er achter MH Car Cleaning in Opheusden zit en hoe wij werken.',
+  alternates: { canonical: '/over-ons' },
+}
 
 // Enable ISR with 60 second revalidation
 export const revalidate = 60

@@ -1,6 +1,13 @@
+import type { Metadata } from 'next'
 import { client } from '@/sanity/lib/client'
 import { Card, CardContent } from "@/components/ui/card"
 import ProjectImageCarousel from '@/components/project-image-carousel'
+
+export const metadata: Metadata = {
+  title: 'Impressie | MH Car Cleaning',
+  description: "Bekijk foto's van auto's die MH Car Cleaning heeft gereinigd, van exterieur en interieur tot coating.",
+  alternates: { canonical: '/impressie' },
+}
 
 interface Project {
   _id: string

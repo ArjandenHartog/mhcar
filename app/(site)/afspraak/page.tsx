@@ -1,5 +1,12 @@
+import type { Metadata } from 'next'
 import AfspraakClient from './afspraak-client'
 import { getServices, getSiteSettings } from '@/lib/sanity'
+
+export const metadata: Metadata = {
+  title: 'Afspraak maken | MH Car Cleaning',
+  description: 'Maak een afspraak bij MH Car Cleaning in Opheusden en kies het pakket dat bij uw auto past.',
+  alternates: { canonical: '/afspraak' },
+}
 
 // Enable ISR with 60 second revalidation
 export const revalidate = 60

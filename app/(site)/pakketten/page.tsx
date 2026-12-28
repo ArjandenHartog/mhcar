@@ -1,7 +1,14 @@
+import type { Metadata } from 'next'
 import { Button } from "@/components/ui/button"
 import { getServices, getSiteSettings } from '@/lib/sanity'
 import PakkettenClient from './pakketten-client'
 import { extractPlainText } from '@/lib/utils/text'
+
+export const metadata: Metadata = {
+  title: 'Pakketten en prijzen | MH Car Cleaning',
+  description: 'Vergelijk de pakketten van MH Car Cleaning voor exterieur, interieur en coating, met prijs en duur.',
+  alternates: { canonical: '/pakketten' },
+}
 
 // Enable ISR with 60 second revalidation
 export const revalidate = 60
