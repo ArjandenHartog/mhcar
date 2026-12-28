@@ -4,6 +4,9 @@ import Footer from '@/components/footer'
 import { getSiteSettings } from '@/lib/sanity'
 import DatabuddyClient from '@/components/DatabuddyClient'
 
+// The one address of the site; www redirects here (next.config.ts) and the sitemap uses it too.
+const SITE_URL = 'https://mhcarcleaning.nl'
+
 export async function generateMetadata(): Promise<Metadata> {
   const settings = await getSiteSettings()
 
@@ -31,14 +34,14 @@ export async function generateMetadata(): Promise<Metadata> {
       address: false,
       telephone: false,
     },
-    metadataBase: new URL(settings.siteUrl),
+    metadataBase: new URL(SITE_URL),
     alternates: {
       canonical: '/',
     },
     openGraph: {
       title: settings.title,
       description: settings.description,
-      url: settings.siteUrl,
+      url: SITE_URL,
       siteName: settings.companyInfo.name,
       locale: 'nl_NL',
       type: 'website',
