@@ -125,7 +125,7 @@ export default async function Footer() {
             </div>
 
             <p className="text-gray-500 text-xs">
-              © 2025 MH Car Cleaning. Alle rechten voorbehouden.
+              © 2027 MH Car Cleaning. Alle rechten voorbehouden.
             </p>
 
             {data.footer?.showCredit && (
